@@ -108,6 +108,10 @@ export const MessageType = {
   getShiftsReply: 'get-shifts-reply',
   getTariffCurrentUsageRequest: 'get-tariff-current-usage-request',
   getTariffCurrentUsageReply: 'get-tariff-current-usage-reply',
+  getConstrainedPrepaidTariffSettingsRequest: 'get-constrained-prepaid-tariff-settings-request',
+  getConstrainedPrepaidTariffSettingsReply: 'get-constrained-prepaid-tariff-settings-reply',
+  createConstrainedPrepaidTariffRequest: 'create-constrained-prepaid-tariff-request',
+  createConstrainedPrepaidTariffReply: 'create-constrained-prepaid-tariff-reply',
 } as const;
 export type MessageType = typeof MessageType[keyof typeof MessageType];
 

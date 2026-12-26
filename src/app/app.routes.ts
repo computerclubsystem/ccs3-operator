@@ -19,6 +19,7 @@ export const RouteName = {
   systemSettingsDevices: 'devices',
   systemSettingsTariffs: 'tariffs',
   systemSettingsPrepaidTariffs: 'prepaid-tariffs',
+  systemSettingsPrepaidTariffsCreateConstrained: 'create-constrained',
   systemSettingsUsers: 'users',
   systemSettingsRoles: 'roles',
   systemSettingsConfiguration: 'configuration',
@@ -124,6 +125,10 @@ export const routes: Routes = [
       {
         path: `${RouteName.systemSettingsPrepaidTariffs}/:tariffId/${RouteName.sharedRouteEdit}`,
         loadComponent: () => import('@ccs3-operator/system-settings').then(x => x.CreatePrepaidTariffComponent),
+      },
+      {
+        path: `${RouteName.systemSettingsPrepaidTariffs}/${RouteName.systemSettingsPrepaidTariffsCreateConstrained}`,
+        loadComponent: () => import('@ccs3-operator/system-settings').then(x => x.CreateConstrainedPrepaidTariffComponent),
       },
       {
         path: RouteName.systemSettingsUsers,

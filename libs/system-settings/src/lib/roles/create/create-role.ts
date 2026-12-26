@@ -98,6 +98,7 @@ export class CreateRoleComponent implements OnInit {
   }
 
   loadAllPermissions(): void {
+    this.signals.isLoading.set(true);
     const requestMsg = createGetAllPermissionsRequestMessage();
     this.messageTransportSvc.sendAndAwaitForReply(requestMsg).pipe(
       takeUntilDestroyed(this.destroyRef)
@@ -108,6 +109,7 @@ export class CreateRoleComponent implements OnInit {
     if (getAllPermissionsReplyMsg.header.failure) {
       return;
     }
+    this.signals.isLoading.set(false);
     this.sortPermissions(getAllPermissionsReplyMsg.body.permissions);
     this.signals.availablePermissions.set(getAllPermissionsReplyMsg.body.permissions);
   }

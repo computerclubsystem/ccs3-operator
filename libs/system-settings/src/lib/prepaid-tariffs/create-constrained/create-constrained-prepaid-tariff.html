@@ -1,0 +1,70 @@
+<mat-card *transloco="let t;">
+  <mat-card-header>
+    <mat-card-title>
+      {{t('Create prepaid tariff from template')}}
+    </mat-card-title>
+    <mat-card-subtitle>
+      @if (signals.isLoading()){
+      <span>{{t('Loading...')}}</span>
+      }
+    </mat-card-subtitle>
+  </mat-card-header>
+  <mat-card-content>
+    <section class="card-content ccs3-op-flex-row ccs3-op-align-items-flex-start">
+      @if (signals.isReady()) {
+      <form [formGroup]="form" class="ccs3-op-flex-column ccs3-op-width-medium-text">
+        <mat-form-field>
+          <mat-label>{{t('Name')}}</mat-label>
+          <input matInput type="text" [formControl]="form.controls.name" autocomplete="off" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{t('Description')}}</mat-label>
+          <input matInput type="text" [formControl]="form.controls.description" autocomplete="off" />
+        </mat-form-field>
+        <mat-checkbox [checked]="true" [disabled]="true">{{t('Active')}}</mat-checkbox>
+        <mat-form-field>
+          <mat-label>{{t('Duration')}}</mat-label>
+          <input matInput type="text" [formControl]="form.controls.duration" autocomplete="off" />
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>{{t('Price')}}</mat-label>
+          <input matInput type="number" [formControl]="form.controls.price" autocomplete="off" />
+        </mat-form-field>
+        <mat-checkbox [formControl]="form.controls.canBeStartedByCustomer">
+          {{t('Can be started by customer')}}
+        </mat-checkbox>
+        <mat-form-field>
+          <mat-label>{{t('Password')}}</mat-label>
+          <input matInput type="text" name="new-password" [formControl]="form.controls.password"
+            autocomplete="new-password" />
+        </mat-form-field>
+        @let createdTariff = signals.createdTariff();
+        @if (createdTariff) {
+        <section class="ccs3-op-flex-row">
+          <span>{{t('Created tariff ID:')}}</span>
+          <span>{{createdTariff.id}}</span>
+        </section>
+        }
+      </form>
+      <ccs3-op-linked-lists
+        [availableItemsVisible]="true"
+        [disabled]="true"
+        [selectedItemsTitle]="t('Tariff device groups')"
+        [selectedItems]="signals.tariffDeviceGroups()">
+      </ccs3-op-linked-lists>
+      }
+    </section>
+    @if (signals.constrainedPrepaidTariffsNotSupported()) {
+      <section class="ccs3-op-flex-row">
+        <span>{{t('Prepaid tariffs from template are not supported')}}</span>
+      </section>
+    }
+  </mat-card-content>
+  <mat-divider></mat-divider>
+  <mat-card-actions>
+    <section class="ccs3-op-flex-row">
+      <button (click)="onSave()" mat-flat-button [disabled]="form.invalid || !signals.isReady()">{{t('Create')}}</button>
+      <button (click)="onGoToList()" mat-raised-button>{{t('Go back to list')}}</button>
+    </section>
+  </mat-card-actions>
+</mat-card>

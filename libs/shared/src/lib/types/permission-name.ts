@@ -16,6 +16,7 @@ export const PermissionName = {
   tariffsRead: 'tariffs:read',
   tariffsCreate: 'tariffs:create',
   tariffsCreatePrepaid: 'tariffs:create-prepaid',
+  tariffsCreateConstrainedPrepaid: 'tariffs:create-constrained-prepaid',
   tariffsUpdate: 'tariffs:update',
   tariffsRechargeDuration: 'tariffs:recharge-duration',
   usersRead: 'users:read',

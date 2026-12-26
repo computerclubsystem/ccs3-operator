@@ -92,6 +92,7 @@ export class AppComponent implements OnInit {
     this.routeNavigationSvc.getNavigateToCreateNewTariffRequested().subscribe(() => this.processNavigateToCreateNewTariffRequested());
     this.routeNavigationSvc.getNavigateToEditTariffRequested().subscribe(tariffId => this.processNavigateToEditTariffRequested(tariffId));
     this.routeNavigationSvc.getNavigateToCreateNewPrepaidTariffRequested().subscribe(() => this.processNavigateToCreateNewPrepaidTariffRequested());
+    this.routeNavigationSvc.getNavigateToCreateNewConstrainedPrepaidTariffRequested().subscribe(() => this.processNavigateToCreateNewConstrainedPrepaidTariffRequested());
     this.routeNavigationSvc.getNavigateToEditPrepaidTariffRequested().subscribe(tariffId => this.processNavigateToEditPrepaidTariffRequested(tariffId));
     this.routeNavigationSvc.getNavigateToCreateNewRoleRequested().subscribe(() => this.processNavigateToCreateNewRoleRequested());
     this.routeNavigationSvc.getNavigateToEditRoleRequested().subscribe(roleId => this.processNavigateToEditRoleRequested(roleId));
@@ -128,6 +129,10 @@ export class AppComponent implements OnInit {
 
   processNavigateToCreateNewPrepaidTariffRequested(): void {
     this.router.navigate([RouteName.systemSettings, RouteName.systemSettingsPrepaidTariffs, RouteName.sharedRouteCreate]);
+  }
+
+  processNavigateToCreateNewConstrainedPrepaidTariffRequested(): void {
+    this.router.navigate([RouteName.systemSettings, RouteName.systemSettingsPrepaidTariffs, RouteName.systemSettingsPrepaidTariffsCreateConstrained])
   }
 
   processNavigateToEditTariffRequested(tariffId: number): void {
@@ -373,8 +378,11 @@ export class AppComponent implements OnInit {
   }
 
   private processAuthReplyMessage(message: AuthReplyMessage): void {
+    // TODO: When user signs in by providing username and password
+    //       this is called twice - once from processAppMessageReceived and then from processSignInRequested
+    //       This double call causes double call of loadAndApplyProfileSettings as well, which sends two requests to the server
     // This can be token refresh reply (if the request contains only token)
-    // If permissions are ampy get these from the session storage
+    // If permissions are empty get these from the session storage
     let permissions = message?.body?.permissions as PermissionName[];
     if (!permissions) {
       const tokenData = this.getStoredTokenData();

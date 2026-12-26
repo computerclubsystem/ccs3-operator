@@ -31,9 +31,9 @@ import {
   GetAllDeviceGroupsReplyMessage
 } from '@ccs3-operator/messages';
 import { NotificationService } from '@ccs3-operator/notification';
+import { LinkedListsComponent } from '@ccs3-operator/linked-lists';
 import { DurationFormControls, FormControls, Signals } from './internals';
 import { CreatePrepaidTariffService } from './create-prepaid-tariff.service';
-import { LinkedListsComponent } from '@ccs3-operator/linked-lists';
 
 @Component({
   selector: 'ccs3-op-system-settings-create-prepaid-tariff',

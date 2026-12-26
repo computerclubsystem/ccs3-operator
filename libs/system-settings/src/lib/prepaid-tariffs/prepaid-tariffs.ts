@@ -49,7 +49,13 @@ export class PrepaidTariffsComponent implements OnInit {
     this.routeNavigationSvc.navigateToCreateNewPrepaidTariffRequested();
   }
 
+  onCreateConstrained(): void {
+    this.routeNavigationSvc.navigateToCreateNewConstrainedPrepaidTariffRequested();
+  }
+
   loadData(): void {
+    this.signals.canCreatePrepaidTariff.set(this.permissionsSvc.hasPermission(PermissionName.tariffsCreatePrepaid));
+    this.signals.canCreateConstrainedPrepaidTariff.set(this.permissionsSvc.hasPermission(PermissionName.tariffsCreateConstrainedPrepaid));
     const getAllTariffsReqMsg = createGetAllTariffsRequestMessage();
     getAllTariffsReqMsg.body.types = [TariffType.prepaid];
     let getAllUsersObservable: Observable<Message<unknown>>;
@@ -114,6 +120,8 @@ export class PrepaidTariffsComponent implements OnInit {
   createSignals(): Signals {
     const signals: Signals = {
       tariffDisplayItems: signal(null),
+      canCreatePrepaidTariff: signal(false),
+      canCreateConstrainedPrepaidTariff: signal(false),
     };
     return signals;
   }
@@ -121,6 +129,8 @@ export class PrepaidTariffsComponent implements OnInit {
 
 interface Signals {
   tariffDisplayItems: WritableSignal<TariffDisplayItem[] | null>;
+  canCreatePrepaidTariff: WritableSignal<boolean>;
+  canCreateConstrainedPrepaidTariff: WritableSignal<boolean>;
 }
 
 interface TariffDisplayItem {

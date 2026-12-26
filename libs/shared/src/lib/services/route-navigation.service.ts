@@ -7,6 +7,7 @@ export class RouteNavigationService {
   private readonly navigateToCreateDeviceRequestedSubject = new Subject<void>();
   private readonly navigateToCreateNewTariffRequestedSubject = new Subject<void>();
   private readonly navigateToCreateNewPrepaidTariffRequestedSubject = new Subject<void>();
+  private readonly navigateToCreateNewConstrainedPrepaidTariffRequestedSubject = new Subject<void>();
   private readonly navigateToEditTariffRequestedSubject = new Subject<number>();
   private readonly navigateToEditPrepaidTariffRequestedSubject = new Subject<number>();
   private readonly navigateToCreateNewRoleRequestedSubject = new Subject<void>();
@@ -85,6 +86,14 @@ export class RouteNavigationService {
 
   getNavigateToCreateNewPrepaidTariffRequested(): Observable<void> {
     return this.navigateToCreateNewPrepaidTariffRequestedSubject.asObservable();
+  }
+
+  navigateToCreateNewConstrainedPrepaidTariffRequested(): void {
+    this.navigateToCreateNewConstrainedPrepaidTariffRequestedSubject.next();
+  }
+
+  getNavigateToCreateNewConstrainedPrepaidTariffRequested(): Observable<void> {
+    return this.navigateToCreateNewConstrainedPrepaidTariffRequestedSubject.asObservable();
   }
 
   navigateToCreateDeviceRequested(): void {

@@ -5,6 +5,7 @@ export * from './lib/devices/devices';
 export * from './lib/devices/create/create-device';
 export * from './lib/prepaid-tariffs/prepaid-tariffs';
 export * from './lib/prepaid-tariffs/create/create-prepaid-tariff';
+export { CreateConstrainedPrepaidTariffComponent } from './lib/prepaid-tariffs/create-constrained/create-constrained-prepaid-tariff';
 export * from './lib/roles/roles';
 export * from './lib/roles/create/create-role';
 export * from './lib/tariffs/tariffs';

@@ -13,6 +13,8 @@ import { LinkedListItem, LinkedListItemsChangedEventArgs } from './declarations'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LinkedListsComponent {
+  disabled = input(false);
+  availableItemsVisible = input(false);
   availableItemsTitle = input<string>();
   availableItems = input<LinkedListItem[]>();
   selectedItemsTitle = input<string>();
