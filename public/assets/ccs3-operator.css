@@ -427,6 +427,11 @@ ccs3-op-device-sessions-report .device-session-usage .session-usage-device-name 
   width: var(--ccs3-op-tiny-text);
 }
 
+ccs3-op-missing-permissions {
+  display: block;
+  margin-block: var(--ccs3-op-half-gap);
+}
+
 /* Misc */
 .ccs3-op-main-container {
   padding-inline: var(--ccs3-op-half-padding);
@@ -439,6 +444,11 @@ ccs3-op-device-sessions-report .device-session-usage .session-usage-device-name 
 .ccs3-op-overflow-ellipsis {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.ccs3-op-warning-container {
+  color: var(--ccs3-op-notification-warn-color);
+  background-color: var(--ccs3-op-notification-warn-background-color);
 }
 
 /* Material */

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, inject, OnInit, signal, WritableSignal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, OnInit, Signal, signal, WritableSignal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -17,17 +17,18 @@ import {
   GetRoleWithPermissionsReplyMessage, Permission, Role, CreateRoleWithPermissionsReplyMessage,
   createUpdateRoleWithPermissionsRequestMessage, UpdateRoleWithPermissionsReplyMessage
 } from '@ccs3-operator/messages';
-import { MessageTransportService, NotificationType, ValidatorsService, IconName } from '@ccs3-operator/shared';
+import { MessageTransportService, NotificationType, ValidatorsService, IconName, PermissionsService, PermissionName } from '@ccs3-operator/shared';
 import { NotificationService } from '@ccs3-operator/notification';
 import { LinkedListsComponent } from '@ccs3-operator/linked-lists';
 import { FormControls } from './internals';
+import { MissingPermissions } from '@ccs3-operator/missing-permissions';
 
 @Component({
   selector: 'ccs3-op-system-settings-create-role',
   templateUrl: 'create-role.html',
   imports: [
     ReactiveFormsModule, MatCardModule, MatCheckboxModule, MatButtonModule, MatIconModule, MatFormFieldModule,
-    MatInputModule, MatDividerModule, TranslocoDirective, LinkedListsComponent,
+    MatInputModule, MatDividerModule, TranslocoDirective, LinkedListsComponent, MissingPermissions
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -38,11 +39,13 @@ export class CreateRoleComponent implements OnInit {
   private readonly messageTransportSvc = inject(MessageTransportService);
   private readonly notificationSvc = inject(NotificationService);
   private readonly validatorsSvc = inject(ValidatorsService);
+  private readonly permissionsSvc = inject(PermissionsService);
   private readonly destroyRef = inject(DestroyRef);
 
-  signals = this.createSignals();
-  form = this.createForm();
-  iconName = IconName;
+  readonly signals = this.createSignals();
+  readonly form = this.createForm();
+  readonly iconName = IconName;
+  readonly permissionName = PermissionName;
 
   ngOnInit(): void {
     this.signals.isLoading.set(true);
@@ -52,10 +55,18 @@ export class CreateRoleComponent implements OnInit {
   init(): void {
     const roleId = this.activatedRoute.snapshot.paramMap.get('roleId');
     this.signals.isCreate.set(!roleId);
+    this.signals.isUpdate.set(!!roleId);
     if (roleId) {
-      this.loadRoleWithPermissions(+roleId);
+      if (this.signals.canUpdateRole() && this.signals.canReadRoles()) {
+        this.loadRoleWithPermissions(+roleId);
+      } else {
+        this.signals.isLoading.set(false);
+      }
     } else {
       this.loadAllPermissions();
+    }
+    if (!this.signals.saveAllowed() || (this.signals.isUpdate() && !this.signals.canReadRoles())) {
+      this.form.disable();
     }
   }
 
@@ -186,13 +197,27 @@ export class CreateRoleComponent implements OnInit {
   }
 
   createSignals(): Signals {
+    const isCreateSignal = signal(false);
+    const isUpdateSignal = signal(false);
+    const canCreateRoleSignal = signal(this.permissionsSvc.hasPermission(PermissionName.rolesCreate));
+    const canUpdateRoleSignal = signal(this.permissionsSvc.hasPermission(PermissionName.rolesUpdate));
+    const createAllowedSignal = computed(() => isCreateSignal() && canCreateRoleSignal());
+    const updateAllowedSignal = computed(() => isUpdateSignal() && canUpdateRoleSignal());
+    const saveAllowedSignal = computed(() => isCreateSignal() ? createAllowedSignal() : updateAllowedSignal());
     const signals: Signals = {
       isLoading: signal(false),
-      isCreate: signal(false),
+      isCreate: isCreateSignal,
+      isUpdate: isUpdateSignal,
       role: signal(null),
       allPermissions: signal([]),
       availablePermissions: signal([]),
       rolePermissions: signal([]),
+      canReadRoles: signal(this.permissionsSvc.hasPermission(PermissionName.rolesRead)),
+      canCreateRole: canCreateRoleSignal,
+      canUpdateRole: canUpdateRoleSignal,
+      createAllowed: createAllowedSignal,
+      updateAllowed: updateAllowedSignal,
+      saveAllowed: saveAllowedSignal,
     };
     return signals;
   }
@@ -201,8 +226,15 @@ export class CreateRoleComponent implements OnInit {
 interface Signals {
   isLoading: WritableSignal<boolean>;
   isCreate: WritableSignal<boolean>;
+  isUpdate: WritableSignal<boolean>;
   role: WritableSignal<Role | null>;
   allPermissions: WritableSignal<Permission[]>;
   availablePermissions: WritableSignal<Permission[]>;
   rolePermissions: WritableSignal<Permission[]>;
+  canCreateRole: WritableSignal<boolean>;
+  canUpdateRole: WritableSignal<boolean>;
+  canReadRoles: WritableSignal<boolean>;
+  createAllowed: Signal<boolean>;
+  updateAllowed: Signal<boolean>;
+  saveAllowed: Signal<boolean>;
 }

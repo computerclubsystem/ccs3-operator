@@ -1,4 +1,6 @@
 <ng-container *transloco="let t;">
+  <ccs3-op-missing-permissions [permissionName]="permissionName.rolesRead"></ccs3-op-missing-permissions>
+  @if (signals.canReadRoles()) {
   @let roles = signals.roles();
   <table>
     <caption>{{t('Roles')}}</caption>
@@ -16,7 +18,7 @@
       <tr>
         <td class="ccs3-op-align-text-start">
           @let editTranslated = t('Edit');
-          <button mat-icon-button (click)="onEditRole(role)" title="{{editTranslated}}"
+          <button mat-icon-button (click)="onEditRole(role)" [disabled]="!signals.canUpdateRoles()" title="{{editTranslated}}"
             [attr.aria-label]="editTranslated">
             <mat-icon>{{iconName.edit}}</mat-icon>
           </button>
@@ -29,7 +31,8 @@
       }
     </tbody>
   </table>
+  }
   <section class="ccs3-op-flex-row">
-    <button (click)="onCreateNew()" mat-flat-button>{{t('Create')}}</button>
+    <button (click)="onCreateNew()" [disabled]="!signals.canCreateRoles()" mat-flat-button>{{t('Create')}}</button>
   </section>
 </ng-container>

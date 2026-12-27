@@ -1,4 +1,5 @@
 <section *transloco="let t;" class="ccs3-op-configuration-component ccs3-op-flex-column">
+  <ccs3-op-missing-permissions [permissionName]="permissionName.systemSettingsRead"></ccs3-op-missing-permissions>
   @let systemSettings = signals.allSystemSettings();
   <section class="system-settings-container ccs3-op-flex-column">
     @for (setting of systemSettings; track setting.name) {
@@ -20,6 +21,7 @@
     }
   </section>
   <section class="system-settings-actions ccs3-op-sticky-bottom">
-    <button (click)="onSave()" [disabled]="!signals.hasChanges()" mat-flat-button class="save-button">{{t('Save')}}</button>
+    <ccs3-op-missing-permissions [permissionName]="permissionName.systemSettingsUpdate"></ccs3-op-missing-permissions>
+    <button (click)="onSave()" [disabled]="!signals.hasChanges() || !signals.hasSavePermission()" mat-flat-button class="save-button">{{t('Save')}}</button>
   </section>
 </section>

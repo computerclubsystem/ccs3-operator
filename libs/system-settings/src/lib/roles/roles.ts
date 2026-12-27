@@ -4,19 +4,23 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { TranslocoDirective } from '@jsverse/transloco';
 
-import { MessageTransportService, RouteNavigationService, SorterService, IconName } from '@ccs3-operator/shared';
+import { MessageTransportService, RouteNavigationService, SorterService, IconName, PermissionsService, PermissionName } from '@ccs3-operator/shared';
 import { createGetAllRolesRequestMessage, GetAllRolesReplyMessage, Role } from '@ccs3-operator/messages';
 import { BooleanIndicatorComponent } from '@ccs3-operator/boolean-indicator';
+import { MissingPermissions } from '@ccs3-operator/missing-permissions';
 
 @Component({
   selector: 'ccs3-op-system-settings-roles',
   templateUrl: 'roles.html',
-  imports: [MatButtonModule, MatIconModule, TranslocoDirective, BooleanIndicatorComponent],
+  imports: [MatButtonModule, MatIconModule, TranslocoDirective, BooleanIndicatorComponent, MissingPermissions],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RolesComponent implements OnInit {
+  private readonly permissionsSvc = inject(PermissionsService);
+
   signals = this.createSignals();
-  iconName = IconName;
+  readonly iconName = IconName;
+  readonly permissionName = PermissionName;
 
   private readonly messageTransportSvc = inject(MessageTransportService);
   private readonly routeNavigationSvc = inject(RouteNavigationService);
@@ -28,7 +32,9 @@ export class RolesComponent implements OnInit {
   }
 
   init(): void {
-    this.loadAllRoles();
+    if (this.signals.canReadRoles()) {
+      this.loadAllRoles();
+    }
   }
 
   onEditRole(role: Role): void {
@@ -61,6 +67,9 @@ export class RolesComponent implements OnInit {
     const signals: Signals = {
       isLoading: signal(false),
       roles: signal([]),
+      canCreateRoles: signal(this.permissionsSvc.hasPermission(PermissionName.rolesCreate)),
+      canReadRoles: signal(this.permissionsSvc.hasPermission(PermissionName.rolesRead)),
+      canUpdateRoles: signal(this.permissionsSvc.hasPermission(PermissionName.rolesUpdate)),
     };
     return signals;
   }
@@ -69,4 +78,7 @@ export class RolesComponent implements OnInit {
 interface Signals {
   isLoading: WritableSignal<boolean>;
   roles: WritableSignal<Role[]>;
+  canCreateRoles: WritableSignal<boolean>;
+  canReadRoles: WritableSignal<boolean>;
+  canUpdateRoles: WritableSignal<boolean>;
 }

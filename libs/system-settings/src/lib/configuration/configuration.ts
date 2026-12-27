@@ -8,22 +8,26 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 import { translate, TranslocoDirective } from '@jsverse/transloco';
 
-import { MessageTransportService, NotificationType, IconName } from '@ccs3-operator/shared';
+import { MessageTransportService, NotificationType, IconName, PermissionsService, PermissionName } from '@ccs3-operator/shared';
 import {
   createGetAllSystemSettingsRequestMessage, createUpdateSystemSettingsValuesRequestMessage,
   GetAllSystemSettingsReplyMessage, SystemSetting, SystemSettingNameWithValue,
   UpdateSystemSettingsValuesReplyMessage
 } from '@ccs3-operator/messages';
 import { NotificationService } from '@ccs3-operator/notification';
+import { MissingPermissions } from '@ccs3-operator/missing-permissions';
 
 @Component({
   selector: 'ccs3-op-configuration',
   templateUrl: 'configuration.html',
-  imports: [MatFormField, MatInputModule, MatDividerModule, MatButtonModule, TranslocoDirective],
+  imports: [MatFormField, MatInputModule, MatDividerModule, MatButtonModule, TranslocoDirective, MissingPermissions],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ConfigurationComponent implements OnInit {
+  private readonly permissionsSvc = inject(PermissionsService);
+
   readonly signals = this.createSignals();
+  readonly permissionName = PermissionName;
 
   private readonly messageTransportSvc = inject(MessageTransportService);
   private readonly notificationSvc = inject(NotificationService);
@@ -36,7 +40,9 @@ export class ConfigurationComponent implements OnInit {
   }
 
   init(): void {
-    this.loadAllSystemSettings();
+    if (this.signals.hasReadPermission()) {
+      this.loadAllSystemSettings();
+    }
   }
 
   loadAllSystemSettings(): void {
@@ -94,6 +100,8 @@ export class ConfigurationComponent implements OnInit {
     const signals: Signals = {
       allSystemSettings: signal([]),
       hasChanges: signal(false),
+      hasReadPermission: signal(this.permissionsSvc.hasPermission(PermissionName.systemSettingsRead)),
+      hasSavePermission: signal(this.permissionsSvc.hasPermission(PermissionName.systemSettingsUpdate)),
     };
     return signals;
   }
@@ -102,4 +110,6 @@ export class ConfigurationComponent implements OnInit {
 interface Signals {
   allSystemSettings: WritableSignal<SystemSetting[]>;
   hasChanges: WritableSignal<boolean>;
+  hasReadPermission: WritableSignal<boolean>;
+  hasSavePermission: WritableSignal<boolean>;
 }

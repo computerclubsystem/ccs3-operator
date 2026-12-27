@@ -10,6 +10,10 @@ export class PermissionsService {
     return this.permissionsSet.has(PermissionName.all) || this.permissionsSet.has(permission);
   }
 
+  hasAnyPermission(permissions: PermissionName[]): boolean {
+    return this.permissionsSet.has(PermissionName.all) || permissions.some(permission => this.permissionsSet.has(permission));
+  }
+
   setPermissions(permissions: PermissionName[]): void {
     this.permissionsSet = new Set<string>(permissions);
   }

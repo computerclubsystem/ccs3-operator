@@ -281,5 +281,6 @@
   "Cannot update the tariff. The following devices are using it:": "Тарифата не може да се промени. Използва се от тези устройства:",
   "Create from template": "Създай от шаблон",
   "Create prepaid tariff from template": "Създаване на клиентска карта от шаблон",
-  "Prepaid tariffs from template are not supported": "Не се поддържат клиентски карти от шаблон"
+  "Prepaid tariffs from template are not supported": "Не се поддържат клиентски карти от шаблон",
+  "Missing permission": "Липсващо разрешение"
 }

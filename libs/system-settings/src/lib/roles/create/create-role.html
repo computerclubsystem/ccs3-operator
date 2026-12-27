@@ -15,6 +15,11 @@
     </mat-card-subtitle>
   </mat-card-header>
   <mat-card-content>
+    @if (signals.isUpdate()) {
+      <ccs3-op-missing-permissions [permissionName]="permissionName.rolesRead"></ccs3-op-missing-permissions>
+    }
+    @let permission = signals.isCreate() ? permissionName.rolesCreate : permissionName.rolesUpdate;
+    <ccs3-op-missing-permissions [permissionName]="permission"></ccs3-op-missing-permissions>
     @if (!signals.isLoading()) {
     <form [formGroup]="form" class="ccs3-op-flex-column ccs3-op-max-width-large-text">
       <mat-form-field>
@@ -30,14 +35,15 @@
     <section class="permissions-selection ccs3-op-flex-row ccs3-op-align-items-flex-start">
       <ccs3-op-linked-lists [availableItemsTitle]="t('Available permissions')"
         [availableItems]="signals.availablePermissions()" [selectedItemsTitle]="t('Role permissions')"
-        [selectedItems]="signals.rolePermissions()">
+        [selectedItems]="signals.rolePermissions()" [disabled]="!signals.saveAllowed()">
       </ccs3-op-linked-lists>
     </section>
     }
   </mat-card-content>
   <mat-card-actions>
     <section class="ccs3-op-flex-row">
-      <button (click)="onSave()" mat-flat-button [disabled]="form.invalid">
+      @let isUpdateWithoutRole = signals.isUpdate() && !role;
+      <button (click)="onSave()" mat-flat-button [disabled]="form.invalid || !signals.saveAllowed() || isUpdateWithoutRole">
         @if (signals.isCreate()) {
         {{t('Create')}}
         } @else {

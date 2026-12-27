@@ -36,7 +36,8 @@
       "@ccs3-operator/system-settings": ["libs/system-settings/src/index.ts"],
       "@ccs3-operator/notification": ["libs/notification/src/index.ts"],
       "@ccs3-operator/toolbar": ["libs/toolbar/src/index.ts"],
-      "@ccs3-operator/user-profile": ["libs/user-profile/src/index.ts"]
+      "@ccs3-operator/user-profile": ["libs/user-profile/src/index.ts"],
+      "@ccs3-operator/missing-permissions": ["libs/missing-permissions/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "tmp"]
