@@ -4,13 +4,17 @@
   "sourceRoot": "libs/boolean-indicator/src",
   "prefix": "ccs3-op",
   "projectType": "library",
-  "tags": ["type:lib"],
+  "tags": [
+    "type:lib"
+  ],
   "targets": {
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
+      "outputs": [
+        "{options.reportsDirectory}"
+      ],
       "options": {
-        "reportsDirectory": "../../coverage/libs/boolean-indicator"
+        "reportsDirectory": "{projectRoot}/../../coverage/libs/boolean-indicator"
       }
     },
     "lint": {

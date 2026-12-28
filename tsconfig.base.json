@@ -7,6 +7,7 @@
     "module": "preserve",
     "lib": ["es2020", "dom"],
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@ccs3-operator/messages": ["libs/messages/src/index.ts"],
       "@ccs3-operator/shared": ["libs/shared/src/index.ts"],
