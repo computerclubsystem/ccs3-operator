@@ -4,13 +4,17 @@
   "sourceRoot": "libs/system-settings/src",
   "prefix": "ccs3-op",
   "projectType": "library",
-  "tags": ["type:lib"],
+  "tags": [
+    "type:lib"
+  ],
   "targets": {
     "test": {
       "executor": "@nx/vitest:test",
-      "outputs": ["{options.reportsDirectory}"],
+      "outputs": [
+        "{options.reportsDirectory}"
+      ],
       "options": {
-        "reportsDirectory": "../../coverage/libs/system-settings"
+        "reportsDirectory": "{projectRoot}/../../coverage/libs/system-settings"
       }
     },
     "lint": {
