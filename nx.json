@@ -18,22 +18,7 @@
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
     },
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.mjs",
-        "{workspaceRoot}/tools/eslint-rules/**/*"
-      ]
-    },
     "@angular/build:unit-test": {
-      "cache": true,
-      "inputs": ["default", "^production"]
-    },
-    "@nx/vitest:test": {
       "cache": true,
       "inputs": ["default", "^production"]
     }
@@ -42,7 +27,8 @@
     {
       "plugin": "@nx/playwright/plugin",
       "options": {
-        "targetName": "e2e"
+        "targetName": "e2e",
+        "installBrowsers": false
       }
     },
     {
@@ -50,6 +36,65 @@
       "options": {
         "targetName": "lint"
       }
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testMode": "run",
+        "cwd": "workspaceRoot",
+        "testTargetName": "test"
+      },
+      "include": [
+        "libs/boolean-indicator/**/*",
+        "libs/computer-statuses/**/*",
+        "libs/connector/**/*",
+        "libs/diagnostics/**/*",
+        "libs/expand-button/**/*",
+        "libs/linked-lists/**/*",
+        "libs/messages/**/*",
+        "libs/missing-permissions/**/*",
+        "libs/money-formatter/**/*",
+        "libs/notification/**/*",
+        "libs/notifications/**/*",
+        "libs/reports/**/*",
+        "libs/seconds-formatter/**/*",
+        "libs/shared/**/*",
+        "libs/sign-in/**/*",
+        "libs/signed-out-by-administrator/**/*",
+        "libs/signed-out-session-stats/**/*",
+        "libs/system-settings/**/*",
+        "libs/toolbar/**/*",
+        "libs/user-profile/**/*"
+      ]
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "lint",
+        "cwd": "workspaceRoot"
+      },
+      "include": [
+        "libs/boolean-indicator/**/*",
+        "libs/computer-statuses/**/*",
+        "libs/connector/**/*",
+        "libs/diagnostics/**/*",
+        "libs/expand-button/**/*",
+        "libs/linked-lists/**/*",
+        "libs/messages/**/*",
+        "libs/missing-permissions/**/*",
+        "libs/money-formatter/**/*",
+        "libs/notification/**/*",
+        "libs/notifications/**/*",
+        "libs/reports/**/*",
+        "libs/seconds-formatter/**/*",
+        "libs/shared/**/*",
+        "libs/sign-in/**/*",
+        "libs/signed-out-by-administrator/**/*",
+        "libs/signed-out-session-stats/**/*",
+        "libs/system-settings/**/*",
+        "libs/toolbar/**/*",
+        "libs/user-profile/**/*"
+      ]
     }
   ],
   "generators": {
@@ -68,5 +113,8 @@
     }
   },
   "defaultProject": "ccs3-operator",
-  "analytics": false
+  "analytics": false,
+  "affected": {
+    "legacy": true
+  }
 }
