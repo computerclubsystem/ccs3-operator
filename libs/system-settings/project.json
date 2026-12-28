@@ -4,21 +4,29 @@
   "sourceRoot": "libs/system-settings/src",
   "prefix": "ccs3-op",
   "projectType": "library",
-  "tags": [
-    "type:lib"
-  ],
+  "tags": ["type:lib"],
   "targets": {
     "test": {
-      "executor": "@nx/vitest:test",
       "outputs": [
-        "{options.reportsDirectory}"
+        "{projectRoot}/{options.coverage.reportsDirectory}",
+        "{workspaceRoot}/coverage/libs/system-settings"
       ],
       "options": {
-        "reportsDirectory": "{projectRoot}/../../coverage/libs/system-settings"
+        "coverage.reportsDirectory": "../../coverage/libs/system-settings"
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.eslintignore",
+        "{workspaceRoot}/eslint.config.mjs",
+        "{workspaceRoot}/tools/eslint-rules/**/*",
+        {
+          "externalDependencies": ["eslint"]
+        }
+      ]
     }
   }
 }

@@ -4,21 +4,29 @@
   "sourceRoot": "libs/expand-button/src",
   "prefix": "ccs3-op",
   "projectType": "library",
-  "tags": [
-    "type:lib"
-  ],
+  "tags": ["type:lib"],
   "targets": {
     "test": {
-      "executor": "@nx/vitest:test",
       "outputs": [
-        "{options.reportsDirectory}"
+        "{projectRoot}/{options.coverage.reportsDirectory}",
+        "{workspaceRoot}/coverage/libs/expand-button"
       ],
       "options": {
-        "reportsDirectory": "{projectRoot}/../../coverage/libs/expand-button"
+        "coverage.reportsDirectory": "../../coverage/libs/expand-button"
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.eslintignore",
+        "{workspaceRoot}/eslint.config.mjs",
+        "{workspaceRoot}/tools/eslint-rules/**/*",
+        {
+          "externalDependencies": ["eslint"]
+        }
+      ]
     }
   }
 }

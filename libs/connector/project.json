@@ -4,21 +4,29 @@
   "sourceRoot": "libs/connector/src",
   "prefix": "ccs3-op",
   "projectType": "library",
-  "tags": [
-    "type:lib"
-  ],
+  "tags": ["type:lib"],
   "targets": {
     "test": {
-      "executor": "@nx/vitest:test",
       "outputs": [
-        "{options.reportsDirectory}"
+        "{projectRoot}/{options.coverage.reportsDirectory}",
+        "{workspaceRoot}/coverage/libs/connector"
       ],
       "options": {
-        "reportsDirectory": "{projectRoot}/../../coverage/libs/connector"
+        "coverage.reportsDirectory": "../../coverage/libs/connector"
       }
     },
     "lint": {
-      "executor": "@nx/eslint:lint"
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.eslintignore",
+        "{workspaceRoot}/eslint.config.mjs",
+        "{workspaceRoot}/tools/eslint-rules/**/*",
+        {
+          "externalDependencies": ["eslint"]
+        }
+      ]
     }
   }
 }
