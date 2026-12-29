@@ -101,6 +101,7 @@ export class CreateConstrainedPrepaidTariffComponent implements OnInit {
     if (!replyMsg.header.failure && replyMsg.body.tariff) {
       this.notificationSvc.show(NotificationType.success, translate('Tariff with ID (id) created', { id: replyMsg.body.tariff.id }), null, IconName.check, replyMsg);
       this.signals.createdTariff.set(replyMsg.body.tariff);
+      this.form.patchValue({name: ''});
     }
   }
 
