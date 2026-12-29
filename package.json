@@ -1,6 +1,6 @@
 {
   "name": "ccs3-operator-web-app",
-  "version": "3.1.18",
+  "version": "3.1.19",
   "license": "MIT",
   "scripts": {
     "start": "nx serve",
